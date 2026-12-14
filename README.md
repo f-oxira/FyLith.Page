@@ -13,7 +13,7 @@ Short, separate pages instead of one long scrolling page. Every page works witho
 
 | File | Page | Notes |
 | --- | --- | --- |
-| `index.html` | Home | Large hero heading and lede, full-width banner artwork, then overview + 4-tab showcase (Support, Staff, Moderation, Community) |
+| `index.html` | Home | Large hero heading and lede, full-width banner artwork, then overview text (left) + 4-tab showcase (right), with a closing note dragged across the full width underneath |
 | `why.html` | Why FyLith | Four reasons, numbered |
 | `capabilities.html` | Capabilities | Six groups of tools, plain two-column bullet lists (no boxed chips) |
 | `how-it-works.html` | How it works | Three steps: set up for your server, configure workflows, use commands and panels |

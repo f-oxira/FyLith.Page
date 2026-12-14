@@ -451,10 +451,19 @@ code {
   margin-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-/* "What FyLith covers": runs the full column width, same as the banner.
-   The tab showcase drops to its own row underneath. */
-.home-about {
+/* Overview + tabs: the original two-column layout, with the closing note
+   dragged across the full width underneath both. */
+.home-cols {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
   margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 680px) {
+  .home-cols {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
 }
 
 .home-about h2 {
@@ -467,12 +476,15 @@ code {
   font-size: 0.99rem;
 }
 
-.home-about p + p {
-  margin-top: 0.75rem;
+.home-note {
+  color: var(--muted);
+  font-size: 0.99rem;
 }
 
-.home-showcase {
-  margin-top: clamp(1.5rem, 4vw, 2rem);
+@media (min-width: 680px) {
+  .home-note {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Showcase tabs. Without JavaScript the tabs are hidden and every panel is
