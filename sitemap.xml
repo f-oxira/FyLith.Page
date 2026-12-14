@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://f-oxira.github.io/FyLith.Page/</loc>
-  </url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/why.html</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/capabilities.html</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/how-it-works.html</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/privacy.html</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/self-hosting.html</loc></url>
+  <url><loc>https://f-oxira.github.io/FyLith.Page/faq.html</loc></url>
 </urlset>

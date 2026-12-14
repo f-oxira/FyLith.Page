@@ -1,100 +1,44 @@
-/* FyLith landing page — small, dependency-free progressive enhancements. */
+/* FyLith website — small progressive enhancement layer.
+   Without JavaScript every page is a complete document: navigation works,
+   FAQ items open natively (<details>), and the home showcase tabs fall back to
+   plain stacked sections. */
 (() => {
   "use strict";
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* ---------- Home showcase tabs (WAI-ARIA tabs pattern) ---------- */
+  const tabGroups = document.querySelectorAll("[data-tabs]");
 
-  /* ---------- Mobile navigation ---------- */
-  const toggle = document.querySelector(".nav-toggle");
-  const nav = document.getElementById("primary-nav");
+  tabGroups.forEach((group) => {
+    const tablist = group.querySelector('[role="tablist"]');
+    const tabs = Array.from(group.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(group.querySelectorAll('[role="tabpanel"]'));
 
-  if (toggle && nav) {
-    const setOpen = (open) => {
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-      const label = toggle.querySelector(".nav-toggle-label");
-      if (label) label.textContent = open ? "Close" : "Menu";
-    };
+    if (!tablist || tabs.length === 0 || panels.length === 0) return;
 
-    toggle.addEventListener("click", () => {
-      setOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
-
-    nav.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      if (
-        toggle.getAttribute("aria-expanded") === "true" &&
-        event.target instanceof Node &&
-        !nav.contains(event.target) &&
-        !toggle.contains(event.target)
-      ) {
-        setOpen(false);
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 880) setOpen(false);
-    });
-  }
-
-  /* ---------- Scroll reveal ---------- */
-  const revealItems = document.querySelectorAll(".reveal");
-  const canObserve = "IntersectionObserver" in window;
-
-  if (canObserve && !reduceMotion.matches) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
-    revealItems.forEach((el) => observer.observe(el));
-  } else {
-    revealItems.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  /* ---------- Scroll-spy for primary navigation ---------- */
-  const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
-    .filter((section) => section instanceof HTMLElement);
-
-  if (canObserve && sections.length) {
-    const setCurrent = (id) => {
-      navLinks.forEach((link) => {
-        if (link.getAttribute("href") === `#${id}`) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
+    const activate = (tab, moveFocus) => {
+      tabs.forEach((t) => {
+        const selected = t === tab;
+        t.setAttribute("aria-selected", String(selected));
+        t.tabIndex = selected ? 0 : -1;
       });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+      });
+      if (moveFocus) tab.focus();
     };
 
-    const spy = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setCurrent(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
-    );
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab, false));
+      tab.addEventListener("keydown", (event) => {
+        const keys = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 };
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        const next = (keys[event.key] + tabs.length) % tabs.length;
+        activate(tabs[next], true);
+      });
+    });
 
-    sections.forEach((section) => spy.observe(section));
-  }
+    group.setAttribute("data-ready", "true");
+    activate(tabs.find((t) => t.getAttribute("aria-selected") === "true") || tabs[0], false);
+  });
 })();

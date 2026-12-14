@@ -1,50 +1,64 @@
 # FyLith — public website
 
-The public GitHub Pages landing page for **FyLith** (pronounced *Fy-Lith*), a self-hosted
+The public GitHub Pages website for **FyLith** (pronounced *Fy-Lith*), a self-hosted
 Discord bot for staff operations, moderation, support and community management.
 
 This repository contains **only the approved static website** — no bot source, tests,
 runtime configuration, private docs, credentials or operational data. The bot repository
 stays private and separate.
 
-## What's here
+## Pages
+
+Short, separate pages instead of one long scrolling page. Every page works without JavaScript.
+
+| File | Page | Notes |
+| --- | --- | --- |
+| `index.html` | Home | Summary, banner artwork, and a small 4-tab showcase (Support, Staff, Moderation, Community) |
+| `why.html` | Why FyLith | Four reasons, numbered |
+| `capabilities.html` | Capabilities | Six groups of tools |
+| `how-it-works.html` | How it works | Three steps |
+| `privacy.html` | Privacy & control | Private destinations, per-server config, manager/operator boundaries, Discord permissions note |
+| `self-hosting.html` | Self-hosting | Five prerequisites, "what FyLith is not", disabled setup-guide placeholder |
+| `faq.html` | FAQ | Eight plain questions (`<details>` accordions, no JS required) |
+
+Shared assets:
 
 ```
-index.html                 Single responsive landing page
 assets/
-  css/styles.css           Design system + layout (no frameworks, no build step)
-  js/main.js               Mobile nav, scroll reveal, scroll-spy (progressive enhancement)
-  img/                     Optimised WebP/JPEG artwork, icons and social card
-  fonts/                   Self-hosted Fraunces + Manrope (SIL OFL 1.1, licences included)
-robots.txt                 Allow crawling + sitemap pointer
-sitemap.xml                Single-URL sitemap
-.nojekyll                  Bypass Jekyll processing
-.github/workflows/deploy-pages.yml   Official GitHub Pages deployment (Actions)
+  css/styles.css      Flat, restrained design system (no gradients, glass, glow or icon sets)
+  js/main.js          Only enhancement: ARIA tabs on the home showcase (works as plain sections without it)
+  img/                Optimised banner/logo artwork, favicons, social card
+  fonts/              Self-hosted Source Serif 4, IBM Plex Sans, IBM Plex Mono (SIL OFL 1.1, licences included)
+robots.txt · sitemap.xml · .nojekyll
+.github/workflows/deploy-pages.yml   Official GitHub Pages deployment
 ```
-
-Page structure: hero → why FyLith → capabilities → how it works → privacy & control →
-self-hosting → FAQ → closing call to action → footer.
 
 ## Design & content rules
 
-- Palette sampled from the supplied artwork: deep plum `#160C24`, blossom pink `#D889C8`,
-  violet `#7541A6`, warm gold `#E9C76B`.
+- Palette sampled from the supplied artwork, used flat: deep plum `#160C24`, blossom pink
+  `#D889C8`, violet `#7541A6`, warm gold `#E9C76B`. Pink for links and accents, gold for
+  focus rings and the primary action, violet only as a surface tint.
+- Type: Source Serif 4 for headings, IBM Plex Sans for body, IBM Plex Mono for small
+  operational labels (status line, step numbers). All fonts self-hosted.
+- No decorative icon sets, no gradient surfaces, no card grids of identical boxes, no
+  scroll animations, no eyebrow labels above headings.
 - Artwork is used at its native aspect ratios (banner 16:9, logo 1:1) — never stretched,
   recoloured or cropped.
-- Truthful positioning: FyLith is **self-hosted and configurable**, not hosted SaaS.
-  The current release is labelled **v28.29-rc1** and staging/production certification has
+- Plain-language copy with truthful positioning: FyLith is **self-hosted and configurable**,
+  not hosted SaaS. Current release **v28.29-rc1**; staging/production certification has
   **not** been completed. No uptime, pricing, certification, customer or invite claims.
-- Static, fast, no trackers, analytics or third-party embeds. Fonts are self-hosted.
-- Accessible: semantic headings, skip link, visible focus styles, keyboard/touch
-  navigation, alt text, reduced-motion support, AA+ contrast.
+- Static, fast, no trackers, analytics or third-party embeds.
+- Accessible: one `h1` per page, current page marked with `aria-current="page"`, skip link,
+  visible focus, keyboard-operable tabs and accordions, alt text, AA+ contrast, works
+  without JavaScript.
 
 ## Owner confirmation items (not invented)
 
 | Item | Current state |
 | --- | --- |
-| Public setup guide / documentation URL | **Placeholder** in the self-hosting section (`[data-owner-placeholder="setup-guide"]`) and FAQ. Replace with a verified public URL when approved. |
-| Public bot source / invite link | Intentionally **not linked** — the bot repository is private and no invite exists. Only the website's own repository is linked in the footer. |
-| Canonical / Open Graph URLs | Assume `https://f-oxira.github.io/FyLith.Page/` — update `<head>` if a custom domain is added. |
+| Public setup guide / documentation URL | **Placeholder** on `self-hosting.html` (`[data-owner-placeholder="setup-guide"]`, disabled button with a note). Replace with a verified public URL when approved. |
+| Public bot source / invite link | Intentionally **not linked** — the bot repository is private and no invite exists. The website is no longer linked from the footer either. |
+| Canonical / Open Graph URLs | Assume `https://f-oxira.github.io/FyLith.Page/` — update each page's `<link rel="canonical">` if a custom domain is added. |
 | Artwork licensing | Artwork and logo supplied by the project owner; confirm public-use rights before publishing. |
 
 ## Preview locally
@@ -60,9 +74,9 @@ python3 -m http.server 8080
 
 1. Merge the change into `main`.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions** (one-time).
-3. The `Deploy static site to GitHub Pages` workflow runs on every push to `main`,
-   stages only `index.html`, `robots.txt`, `sitemap.xml` and `assets/` into `_site`,
-   uploads the Pages artifact and deploys it.
+3. The `Deploy static site to GitHub Pages` workflow runs on every push to `main`, stages
+   only `*.html`, `robots.txt`, `sitemap.xml` and `assets/` into `_site`, uploads the Pages
+   artifact and deploys it.
 4. Live URL: <https://f-oxira.github.io/FyLith.Page/>
 
 Manual alternative (no Actions): **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
@@ -72,9 +86,8 @@ Manual alternative (no Actions): **Settings → Pages → Deploy from a branch �
 
 - [ ] Inspect the repository contents and built output — confirm no private material.
 - [ ] Confirm all public links and copy with the project owner.
-- [ ] Confirm the target GitHub account/repository (`f-oxira/FyLith.Page`) and Pages settings.
 
 ## Fonts
 
-Fraunces and Manrope are self-hosted under the SIL Open Font License 1.1. Licence texts
-are in `assets/fonts/`.
+Source Serif 4, IBM Plex Sans and IBM Plex Mono are self-hosted under the SIL Open Font
+License 1.1. Licence texts are in `assets/fonts/`.

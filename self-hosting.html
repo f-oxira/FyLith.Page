@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-hosting | FyLith</title>
+  <meta name="description" content="What self-hosting FyLith involves: a Discord application, a host, a Python environment, protected configuration and a staging guild.">
+  <meta name="theme-color" content="#160c24">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/self-hosting.html">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a class="wordmark" href="./" aria-label="FyLith home">
+        <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
+        <span class="wordmark-text">
+          <strong>FyLith</strong>
+          <small>Pronounced Fy-Lith</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="why.html">Why FyLith</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="self-hosting.html" aria-current="page">Self-hosting</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <header class="page-head">
+        <h1>Self-hosting</h1>
+        <p class="lede">
+          FyLith is software you run yourself. Before you start, get these five things in place.
+        </p>
+      </header>
+
+      <div class="hosting-grid">
+      <ul class="checklist">
+        <li><strong>A Discord application.</strong> Register a bot application with Discord and keep its credentials safe.</li>
+        <li><strong>A host.</strong> A machine or server where you can run and maintain the bot process.</li>
+        <li><strong>A Python environment.</strong> A Python runtime prepared for the bot's dependencies.</li>
+        <li><strong>Protected configuration.</strong> Tokens and settings kept in protected configuration, never in public files or shared channels.</li>
+        <li><strong>A staging guild.</strong> A test server for trying out configuration and workflows before wider use.</li>
+      </ul>
+
+      <div class="callout hosting-note">
+        <p><strong>What FyLith is not:</strong> it is not hosted SaaS and there is no one-click setup. You run and maintain your own deployment.</p>
+        <p>The bot's source and operations are kept private. A setup guide will be linked here once a verified public location exists.</p>
+
+        <!-- OWNER CONFIRMATION REQUIRED: replace this placeholder with the verified public setup guide URL when supplied. -->
+        <form class="setup-guide" data-owner-placeholder="setup-guide">
+          <button type="button" class="btn btn-secondary" disabled aria-describedby="setup-guide-note">Read setup guide</button>
+          <p class="dim" id="setup-guide-note">Not available yet. No public setup guide has been published.</p>
+        </form>
+      </div>
+      </div>
+
+      <nav class="pager" aria-label="More pages">
+        <a href="privacy.html">&larr; Privacy &amp; control</a>
+        <a href="faq.html">Next: FAQ &rarr;</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 FyLith. Artwork supplied by the project owner.</p>
+      <p>Static site. No trackers, analytics or third-party embeds.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
