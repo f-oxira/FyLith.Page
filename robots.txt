@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://f-oxira.github.io/FyLith.Page/sitemap.xml
