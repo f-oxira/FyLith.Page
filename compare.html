@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ranking and comparison | FyLith</title>
+  <meta name="description" content="FyLith compared bluntly with Carl-bot, Dyno, Wick and Guard: what each is best at, what it costs, and what FyLith does not do.">
+  <meta name="theme-color" content="#160c24">
+  <meta name="color-scheme" content="dark">
+
+  <!-- URLs assume the GitHub Pages location for f-oxira/FyLith.Page. Update if a custom domain is added. -->
+  <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/compare.html">
+  <meta property="og:title" content="Ranking and comparison | FyLith">
+  <meta property="og:description" content="FyLith compared bluntly with Carl-bot, Dyno, Wick and Guard: what each is best at, what it costs, and what FyLith does not do.">
+
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="./" aria-label="FyLith home">
+        <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
+        <span class="wordmark-text">
+          <strong>FyLith</strong>
+          <small>Pronounced Fy-Lith</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="why.html">Why FyLith</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="self-hosting.html">Self-hosting</a>
+        <a href="compare.html" aria-current="page">Compare</a>
+        <a href="faq.html">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <header class="page-head">
+        <h1>Ranking and comparison</h1>
+        <p class="lede">
+          How FyLith compares with Carl-bot, Dyno, Wick and Guard. No benchmark runs, no affiliate links — just what each vendor claims and where FyLith falls short.
+        </p>
+      </header>
+
+      <div class="compare-lead">
+              <div class="table-wrap">
+        <table class="compare">
+          <caption>How each bot bills and who it is actually built for.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bot</th>
+              <th scope="col">Best at</th>
+              <th scope="col">What it costs</th>
+              <th scope="col">The catch</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Wick</th>
+              <td>Anti-raid and anti-nuke. Raid/nuke detection, quarantine, panic mode, backups.</td>
+              <td>Free base protection. Premium $5/mo, VIP $20/mo for 12 servers.</td>
+              <td>A security tool, not a staff-workflow bot. No tickets, applications or leave tools. Don’t stack it with another auto-ban bot.</td>
+            </tr>
+            <tr>
+              <th scope="row">Carl-bot</th>
+              <td>All-round moderation, logs and reaction roles. Very large install base.</td>
+              <td>Core moderation, logging and automod free. Premium per server from $7.99/mo (cheaper per server on multi-server tiers).</td>
+              <td>Levels, sticky messages and some extras are premium-only. A broad feature set means plenty of configuring.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dyno</th>
+              <td>Dashboard moderation with a clear free tier: automod, tickets, 25 custom commands.</td>
+              <td>Free tier. Standard $5.99/mo or $49.99/yr, Premium $7.99/mo or $59.99/yr, Custom $12.99/mo — per server.</td>
+              <td>Paid per server, so networks pay per server. Advanced automod, levels and social integrations are paid.</td>
+            </tr>
+            <tr class="self">
+              <th scope="row">FyLith</th>
+              <td>Staff operations: tickets, applications and onboarding, leave, moderation, events, suggestions, config checks.</td>
+              <td>No hosted pricing. You self-host it on your own machine or server.</td>
+              <td>You run the host and Python environment. Current release is v28.29-rc1 and is not production-certified. No anti-nuke system listed; smaller ecosystem.</td>
+            </tr>
+            <tr>
+              <th scope="row">Guard</th>
+              <td>Several small, unrelated anti-nuke/raid bots share this name on bot lists.</td>
+              <td>Varies by bot; mostly small solo projects.</td>
+              <td>No single established “Guard” to rank against. Check the exact listing before trusting one.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">Prices and features were taken from each vendor’s own pages (checked November 2026). Vendors change prices — check before you pay.</p>
+      </div>
+
+      <h2>Feature coverage</h2>
+            <div class="table-wrap">
+        <table class="compare compare--matrix">
+          <caption>Feature coverage, listed only where the vendor states it.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Job</th>
+              <th scope="col">FyLith</th>
+              <th scope="col">Carl-bot</th>
+              <th scope="col">Dyno</th>
+              <th scope="col">Wick</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Moderation</th>
+              <td class="num">Yes</td>
+              <td class="num">Yes</td>
+              <td class="num">Yes</td>
+              <td class="num">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Automod</th>
+              <td class="num">Not listed</td>
+              <td class="num">Yes</td>
+              <td class="num">Yes, free</td>
+              <td class="num">Yes (Heat)</td>
+            </tr>
+            <tr>
+              <th scope="row">Anti-nuke / anti-raid</th>
+              <td class="num">Not listed</td>
+              <td class="num">Not listed</td>
+              <td class="num">Not listed</td>
+              <td class="num">Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Tickets &amp; support</th>
+              <td class="num">Yes</td>
+              <td class="num">Not listed</td>
+              <td class="num">Yes, free</td>
+              <td class="num">Not listed</td>
+            </tr>
+            <tr>
+              <th scope="row">Applications &amp; onboarding</th>
+              <td class="num">Yes</td>
+              <td class="num">Not listed</td>
+              <td class="num">Not listed</td>
+              <td class="num">Not listed</td>
+            </tr>
+            <tr>
+              <th scope="row">Logging</th>
+              <td class="num">Audit trail</td>
+              <td class="num">Yes</td>
+              <td class="num">Yes</td>
+              <td class="num">Cases &amp; logs</td>
+            </tr>
+            <tr>
+              <th scope="row">Reaction roles</th>
+              <td class="num">Not listed</td>
+              <td class="num">Yes, 250 free</td>
+              <td class="num">3 free</td>
+              <td class="num">Not its focus</td>
+            </tr>
+            <tr>
+              <th scope="row">Self-hosted option</th>
+              <td class="num">Only option</td>
+              <td class="num">No</td>
+              <td class="num">No</td>
+              <td class="num">No</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="section-gap">The blunt verdict</h2>
+      <div class="verdicts">
+      <div class="groups">
+        <section class="group">
+          <h2>Wick wins if you get raided</h2>
+          <p>If raids, nukes or compromised staff are your real worry, use Wick. It is blunt about what it is: protection. Do not expect tickets, applications or leave requests from it.</p>
+        </section>
+
+        <section class="group">
+          <h2>Carl-bot is the safe default for moderation</h2>
+          <p>If you want free moderation, logs and reaction roles in one install, Carl-bot does the job. You will pay per server if you want levels or higher limits.</p>
+        </section>
+
+        <section class="group">
+          <h2>Dyno is fine if you like dashboards and per-server billing</h2>
+          <p>Dyno’s free tier is real: automod, tickets and a handful of commands. The catches are the per-server subscriptions and the paid extras.</p>
+        </section>
+
+        <section class="group">
+          <h2>FyLith is for staff operations, and only if you will host it</h2>
+          <p>FyLith is not a drop-in replacement for Wick or Carl-bot. It is for support tickets, staff applications, leave, events and the checks around them — run on your own host. It is at v28.29-rc1, not production-certified, and lists no anti-nuke system. If that trade-off does not suit you, pick one of the three above.</p>
+        </section>
+
+        <section class="group">
+          <h2>Skip anything you cannot identify as “Guard”</h2>
+          <p>Several unrelated small bots use the name. Until you know which listing you are looking at, treat it as unvetted.</p>
+        </section>
+      </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 FyLith. Artwork supplied by the project owner.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

@@ -10,9 +10,9 @@
      gold #E9C76B. Pink for links and accents, gold for focus rings and the
      primary action.
    - Type: Source Serif 4 (headings), IBM Plex Sans (body), IBM Plex Mono
-     (small operational labels only). All self-hosted, SIL OFL 1.1.
-   - Content comes first: works without JavaScript; JS only adds the small
-     home showcase tabs.
+     (small operational labels and figures). All self-hosted, SIL OFL 1.1.
+   - Content comes first: works without JavaScript; JS only adds the home
+     showcase tabs.
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL OFL 1.1; licences in assets/fonts) ---------- */
@@ -97,7 +97,7 @@ body {
   display: flex;
   flex-direction: column;
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.075rem);
+  font-size: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
   line-height: 1.62;
   color: var(--text);
   background: var(--plum);
@@ -108,7 +108,7 @@ body {
 
 main {
   flex: 1 0 auto;
-  padding-block: clamp(1.3rem, 3vw, 2.1rem) clamp(1.6rem, 4vw, 2.6rem);
+  padding-block: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.75rem, 4vw, 2.75rem);
 }
 
 img {
@@ -129,7 +129,7 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(1.95rem, 1.55rem + 1.7vw, 2.7rem);
+  font-size: clamp(2rem, 1.6rem + 1.7vw, 2.75rem);
   line-height: 1.14;
 }
 
@@ -236,7 +236,7 @@ code {
 
 /* ---------- Text helpers ---------- */
 .lede {
-  font-size: clamp(1.04rem, 1rem + 0.25vw, 1.15rem);
+  font-size: clamp(1.06rem, 1rem + 0.3vw, 1.18rem);
   color: var(--muted);
 }
 
@@ -246,7 +246,7 @@ code {
 
 .dim {
   color: var(--dim);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 /* ---------- Masthead / navigation ---------- */
@@ -263,7 +263,7 @@ code {
   justify-content: space-between;
   gap: 0.6rem 1rem;
   flex-wrap: wrap;
-  padding-block: 0.8rem;
+  padding-block: 0.85rem;
 }
 
 .wordmark {
@@ -328,20 +328,32 @@ code {
   font-weight: 600;
 }
 
-/* Below ~840px the navigation takes its own full-width row. */
-@media (max-width: 840px) {
+/* Narrow screens: the navigation wraps onto its own row (above 840px it sits
+   beside the wordmark; if 8 links ever wrap before 840px the flex-wrap keeps
+   it tidy rather than overflowing). */
+@media (max-width: 900px) {
   .masthead-inner {
     padding-block: 0.7rem 0.45rem;
   }
 
+  /* One swipeable row on narrow screens instead of wrapping to three rows. */
   .site-nav {
     width: 100%;
     margin-inline: -0.6rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .site-nav::-webkit-scrollbar {
+    display: none;
   }
 
   .site-nav a {
-    padding: 0.6rem 0.6rem;
+    padding: 0.6rem 0.55rem;
     font-size: 0.93rem;
+    white-space: nowrap;
   }
 }
 
@@ -352,7 +364,7 @@ code {
   border-bottom: 1px solid var(--rule);
 }
 
-/* ---------- Buttons (home only) ---------- */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -397,28 +409,30 @@ code {
   align-items: center;
 }
 
-/* ---------- Home: summary + artwork + tabs ---------- */
-.home-grid {
+/* ---------- Home ----------
+   More open than the other pages: bigger headline and spacing, the banner
+   spans the full column, then a short overview and the showcase tabs. */
+.home-hero {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  align-items: start;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
 }
 
-@media (min-width: 680px) {
-  .home-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-  }
+.home-hero h1 {
+  font-size: clamp(2.2rem, 1.55rem + 2.6vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.9rem;
 }
 
-.home-summary h1 {
-  font-size: clamp(1.8rem, 1.45rem + 1.35vw, 2.3rem);
+.home-hero .lede {
+  font-size: clamp(1.1rem, 1rem + 0.45vw, 1.3rem);
+  max-width: 36rem;
 }
 
-.home-summary .btn-row {
-  margin-top: 1.35rem;
+.home-hero .btn-row {
+  margin-top: 1.5rem;
 }
 
-/* Banner artwork — native 16:9, thin border, no effects. */
 .banner {
   margin: 0;
   border: 1px solid var(--rule);
@@ -433,12 +447,35 @@ code {
   object-fit: cover;
 }
 
-/* Showcase tabs. Without JavaScript the tabs are hidden and every panel is
-   shown as plain content sections, so nothing is lost. */
-.tabs {
-  margin-top: 0.85rem;
+.home-banner {
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
+.home-cols {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 680px) {
+  .home-cols {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+  }
+}
+
+.home-cols h2 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.home-cols > div > p {
+  color: var(--muted);
+  font-size: 0.99rem;
+}
+
+/* Showcase tabs. Without JavaScript the tabs are hidden and every panel is
+   shown as plain content sections, so nothing is lost. */
 .tabs [role="tablist"] {
   display: flex;
   flex-wrap: wrap;
@@ -476,9 +513,9 @@ code {
   background: var(--plum-panel);
 }
 
-.tabs [role="tabpanel"] h2 {
-  font-size: 1.2rem;
-  margin-bottom: 0.3rem;
+.tabs [role="tabpanel"] h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.25rem;
 }
 
 .tabs [role="tabpanel"] p {
@@ -490,7 +527,6 @@ code {
   outline-offset: 2px;
 }
 
-/* No JavaScript: hide the inert tab buttons and stack all panels as sections. */
 .no-js .tabs [role="tablist"] {
   display: none;
 }
@@ -503,9 +539,10 @@ code {
   display: none;
 }
 
-/* ---------- Row lists (Why FyLith, Capabilities, How it works, Privacy) ----------
+/* ---------- Row lists (Why FyLith, Capabilities, How it works, etc.) ----------
    Heading on the left, detail on the right, full-width dividers between rows.
-   Every divider is the width of the content column, same as the page header. */
+   First row has no top rule: the page-header rule already closes the header,
+   so there is only one line between the header and the first row. */
 .groups {
   display: grid;
   gap: 0;
@@ -518,8 +555,14 @@ code {
   border-top: 1px solid var(--rule);
 }
 
+.group:first-child {
+  border-top: 0;
+  padding-top: 0.15rem;
+}
+
 .group:last-child {
   border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.85rem;
 }
 
 @media (min-width: 640px) {
@@ -540,23 +583,38 @@ code {
   font-size: 0.97rem;
 }
 
-.group ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 0.5rem;
-  list-style: none;
+/* Feature list: two-column checklist, no boxes. */
+.features {
+  display: grid;
+  gap: 0.35rem 1.5rem;
   padding: 0;
   margin: 0;
+  list-style: none;
 }
 
-.group li {
+@media (min-width: 520px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.features li {
+  position: relative;
   margin: 0;
-  padding: 0.18rem 0.55rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--plum-panel);
-  font-size: 0.92rem;
-  color: var(--muted);
+  padding-left: 1.4rem;
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.62em;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--pink);
 }
 
 /* Plain step number inside a row heading (text only, no badge). */
@@ -585,39 +643,6 @@ code {
 
 .callout strong {
   color: var(--gold);
-}
-
-/* ---------- Self-hosting checklist ---------- */
-.checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.45rem;
-}
-
-.checklist li {
-  margin: 0;
-  padding: 0.5rem 0.85rem 0.5rem 2.35rem;
-  position: relative;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--plum-panel);
-  color: var(--muted);
-  font-size: 0.97rem;
-}
-
-.checklist li strong {
-  color: var(--text);
-}
-
-.checklist li::before {
-  content: "\2713";
-  position: absolute;
-  left: 0.8rem;
-  top: 0.5rem;
-  color: var(--gold);
-  font-weight: 600;
 }
 
 /* ---------- FAQ ---------- */
@@ -673,6 +698,120 @@ code {
   margin-top: 0.6rem;
 }
 
+/* ---------- Comparison page (ranking table, store-style) ---------- */
+.compare-lead {
+  margin-bottom: 1.1rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--plum-panel);
+}
+
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  min-width: 520px;
+}
+
+.compare caption {
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.86rem;
+  color: var(--dim);
+  border-bottom: 1px solid var(--rule);
+}
+
+.compare th,
+.compare td {
+  padding: 0.55rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.compare thead th {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.compare tbody th {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.compare .num {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--text);
+}
+
+/* Matrix variant: five columns, so tighten padding and let cells wrap. */
+.compare--matrix {
+  min-width: 560px;
+  table-layout: fixed;
+}
+
+.compare--matrix th,
+.compare--matrix td {
+  padding: 0.5rem 0.6rem;
+}
+
+.compare--matrix tbody th {
+  white-space: normal;
+  font-size: 0.95rem;
+}
+
+.compare--matrix thead th:not(:first-child) {
+  width: 17%;
+}
+
+.compare--matrix .num {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.compare .self th,
+.compare .self td {
+  background: var(--plum-panel-2);
+}
+
+.compare .self th {
+  color: var(--pink);
+}
+
+.compare-note {
+  color: var(--dim);
+  font-size: 0.88rem;
+  margin-bottom: 1.4rem;
+}
+
+/* Verdict rows: heading left, blunt text right — reuses .group look. */
+.verdicts {
+  margin-top: 0.5rem;
+}
+
+.section-gap {
+  margin-top: 1.6rem;
+}
+
 /* ---------- Site footer ---------- */
 .site-footer {
   flex-shrink: 0;
@@ -702,13 +841,12 @@ code {
 @media (forced-colors: active) {
   .btn,
   .banner,
-  .group li,
-  .checklist li,
   .callout,
   .masthead,
   .site-footer,
   .tabs [role="tab"],
-  .tabs [role="tabpanel"] {
+  .tabs [role="tabpanel"],
+  .table-wrap {
     border: 1px solid CanvasText;
   }
 }

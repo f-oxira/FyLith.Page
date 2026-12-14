@@ -13,13 +13,14 @@ Short, separate pages instead of one long scrolling page. Every page works witho
 
 | File | Page | Notes |
 | --- | --- | --- |
-| `index.html` | Home | Summary, banner artwork, and a small 4-tab showcase (Support, Staff, Moderation, Community) |
+| `index.html` | Home | Large hero heading and lede, full-width banner artwork, then overview + 4-tab showcase (Support, Staff, Moderation, Community) |
 | `why.html` | Why FyLith | Four reasons, numbered |
-| `capabilities.html` | Capabilities | Six groups of tools |
+| `capabilities.html` | Capabilities | Six groups of tools, plain two-column bullet lists (no boxed chips) |
 | `how-it-works.html` | How it works | Three steps |
 | `privacy.html` | Privacy & control | Private destinations, per-server config, manager/operator boundaries, Discord permissions note |
 | `self-hosting.html` | Self-hosting | Five prerequisites and a short "what FyLith is not" note |
-| `faq.html` | FAQ | Eight plain questions (`<details>` accordions, no JS required) |
+| `compare.html` | Compare | Blunt ranking against Carl-bot, Dyno, Wick and Guard: billing table, feature-coverage matrix, one-line verdict per bot. Vendor facts date-stamped "checked November 2026" |
+| `faq.html` | FAQ | Nine plain questions (`<details>` accordions, no JS required) |
 
 Shared assets:
 
@@ -41,7 +42,10 @@ robots.txt · sitemap.xml · .nojekyll
 - Type: Source Serif 4 for headings, IBM Plex Sans for body, IBM Plex Mono for small
   operational labels (status line, step numbers). All fonts self-hosted.
 - One content column (720px) on every page so all dividers and boxes line up; the masthead
-  is slightly wider so the navigation fits on one line on desktop.
+  is slightly wider so the eight-link navigation fits on one line on desktop (below 900px
+  the nav is a single swipeable row).
+- Page-header rules and row rules never touch: the first row in a `.groups` list drops its
+  top border so there is no double line under a page heading.
 - No decorative icon sets, no gradient surfaces, no card grids of identical boxes, no
   scroll animations, no eyebrow labels above headings, no next/previous links, no "project
   status" banner.
@@ -50,6 +54,14 @@ robots.txt · sitemap.xml · .nojekyll
 - Plain-language copy with truthful positioning: FyLith is **self-hosted and configurable**,
   not hosted SaaS. Current release **v28.29-rc1**; staging/production certification has
   **not** been completed. No uptime, pricing, certification, customer or invite claims.
+- Comparison page: every competitor statement is drawn from the vendor's own pages or a
+  named listing (checked November 2026) and date-stamped on the page; FyLith's own
+  limitations (no anti-nuke system listed, v28.29-rc1, not production-certified, source
+  private) are stated in the same table. No FyLith price is shown because none exists —
+  FyLith is self-hosted.
+- Reviewed by several independent review passes (copy/plain-language, accessibility,
+  responsive layout, consistency/fact-check) before shipping; the fixes from those passes
+  are folded into the pages and CSS.
 - Static, fast, no trackers, analytics or third-party embeds.
 - Accessible: one `h1` per page, current page marked with `aria-current="page"`, skip link,
   visible focus, keyboard-operable tabs and accordions, alt text, AA+ contrast, works
