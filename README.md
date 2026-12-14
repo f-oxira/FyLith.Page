@@ -18,7 +18,7 @@ Short, separate pages instead of one long scrolling page. Every page works witho
 | `capabilities.html` | Capabilities | Six groups of tools |
 | `how-it-works.html` | How it works | Three steps |
 | `privacy.html` | Privacy & control | Private destinations, per-server config, manager/operator boundaries, Discord permissions note |
-| `self-hosting.html` | Self-hosting | Five prerequisites, "what FyLith is not", disabled setup-guide placeholder |
+| `self-hosting.html` | Self-hosting | Five prerequisites and a short "what FyLith is not" note |
 | `faq.html` | FAQ | Eight plain questions (`<details>` accordions, no JS required) |
 
 Shared assets:
@@ -40,8 +40,11 @@ robots.txt · sitemap.xml · .nojekyll
   focus rings and the primary action, violet only as a surface tint.
 - Type: Source Serif 4 for headings, IBM Plex Sans for body, IBM Plex Mono for small
   operational labels (status line, step numbers). All fonts self-hosted.
+- One content column (720px) on every page so all dividers and boxes line up; the masthead
+  is slightly wider so the navigation fits on one line on desktop.
 - No decorative icon sets, no gradient surfaces, no card grids of identical boxes, no
-  scroll animations, no eyebrow labels above headings.
+  scroll animations, no eyebrow labels above headings, no next/previous links, no "project
+  status" banner.
 - Artwork is used at its native aspect ratios (banner 16:9, logo 1:1) — never stretched,
   recoloured or cropped.
 - Plain-language copy with truthful positioning: FyLith is **self-hosted and configurable**,
@@ -56,8 +59,8 @@ robots.txt · sitemap.xml · .nojekyll
 
 | Item | Current state |
 | --- | --- |
-| Public setup guide / documentation URL | **Placeholder** on `self-hosting.html` (`[data-owner-placeholder="setup-guide"]`, disabled button with a note). Replace with a verified public URL when approved. |
-| Public bot source / invite link | Intentionally **not linked** — the bot repository is private and no invite exists. The website is no longer linked from the footer either. |
+| Public setup guide / documentation URL | Not shown anywhere. The Self-hosting page states that setup documentation is not public yet; add a link once a verified public URL exists. |
+| Public bot source / invite link | Intentionally **not linked** — the bot repository is private and no invite exists. The website is not linked from the footer either. |
 | Canonical / Open Graph URLs | Assume `https://f-oxira.github.io/FyLith.Page/` — update each page's `<link rel="canonical">` if a custom domain is added. |
 | Artwork licensing | Artwork and logo supplied by the project owner; confirm public-use rights before publishing. |
 
