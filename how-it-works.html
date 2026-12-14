@@ -7,7 +7,11 @@
   <meta name="description" content="How FyLith works: self-host the bot, configure the server, then use role-gated slash commands and interactive panels.">
   <meta name="theme-color" content="#160c24">
   <meta name="color-scheme" content="dark">
+
+  <!-- URLs assume the GitHub Pages location for f-oxira/FyLith.Page. Update if a custom domain is added. -->
   <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/how-it-works.html">
+  <meta property="og:title" content="How it works | FyLith">
+  <meta property="og:description" content="How FyLith works: self-host the bot, configure the server, then use role-gated slash commands and interactive panels.">
 
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
@@ -18,11 +22,12 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="masthead">
-    <div class="container masthead-inner">
+    <div class="masthead-inner">
       <a class="wordmark" href="./" aria-label="FyLith home">
         <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
         <span class="wordmark-text">
@@ -47,37 +52,32 @@
       <header class="page-head">
         <h1>How it works</h1>
         <p class="lede">
-          FyLith runs where you choose and is configured for your server. There is no hosted
-          dashboard and no one-click setup.
+          FyLith runs where you choose and is configured for your server. There is no hosted dashboard and no one-click setup.
         </p>
       </header>
 
-      <ol class="numbered">
-        <li>
-          <h3>Self-host the bot</h3>
+      <div class="groups">
+        <section class="group">
+          <h2><span class="step-n">1.</span> Self-host the bot</h2>
           <p>Run FyLith on a host you control, using your own Discord application, a Python environment and protected configuration.</p>
-        </li>
-        <li>
-          <h3>Configure the server</h3>
-          <p>Set up channels, roles, forms, panels and workflows for the server, and turn on the tools your staff team needs.</p>
-        </li>
-        <li>
-          <h3>Use commands and panels</h3>
-          <p>Staff work through role-gated slash commands and interactive panels. Each action is checked against Discord permissions and your role hierarchy.</p>
-        </li>
-      </ol>
+        </section>
 
-      <nav class="pager" aria-label="More pages">
-        <a href="capabilities.html">&larr; Capabilities</a>
-        <a href="privacy.html">Next: Privacy &amp; control &rarr;</a>
-      </nav>
+        <section class="group">
+          <h2><span class="step-n">2.</span> Configure the server</h2>
+          <p>Set up channels, roles, forms, panels and workflows for the server, and turn on the tools your staff team needs.</p>
+        </section>
+
+        <section class="group">
+          <h2><span class="step-n">3.</span> Use commands and panels</h2>
+          <p>Staff work through role-gated slash commands and interactive panels. Each action is checked against Discord permissions and your role hierarchy.</p>
+        </section>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container">
       <p>&copy; 2026 FyLith. Artwork supplied by the project owner.</p>
-      <p>Static site. No trackers, analytics or third-party embeds.</p>
     </div>
   </footer>
 

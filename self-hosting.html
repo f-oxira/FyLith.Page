@@ -7,7 +7,11 @@
   <meta name="description" content="What self-hosting FyLith involves: a Discord application, a host, a Python environment, protected configuration and a staging guild.">
   <meta name="theme-color" content="#160c24">
   <meta name="color-scheme" content="dark">
+
+  <!-- URLs assume the GitHub Pages location for f-oxira/FyLith.Page. Update if a custom domain is added. -->
   <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/self-hosting.html">
+  <meta property="og:title" content="Self-hosting | FyLith">
+  <meta property="og:description" content="What self-hosting FyLith involves: a Discord application, a host, a Python environment, protected configuration and a staging guild.">
 
   <link rel="icon" href="assets/img/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
@@ -18,11 +22,12 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="masthead">
-    <div class="container masthead-inner">
+    <div class="masthead-inner">
       <a class="wordmark" href="./" aria-label="FyLith home">
         <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
         <span class="wordmark-text">
@@ -51,38 +56,44 @@
         </p>
       </header>
 
-      <div class="hosting-grid">
-      <ul class="checklist">
-        <li><strong>A Discord application.</strong> Register a bot application with Discord and keep its credentials safe.</li>
-        <li><strong>A host.</strong> A machine or server where you can run and maintain the bot process.</li>
-        <li><strong>A Python environment.</strong> A Python runtime prepared for the bot's dependencies.</li>
-        <li><strong>Protected configuration.</strong> Tokens and settings kept in protected configuration, never in public files or shared channels.</li>
-        <li><strong>A staging guild.</strong> A test server for trying out configuration and workflows before wider use.</li>
-      </ul>
+      <div class="groups">
+        <section class="group">
+          <h2>A Discord application</h2>
+          <p>Register a bot application with Discord and keep its credentials safe.</p>
+        </section>
 
-      <div class="callout hosting-note">
-        <p><strong>What FyLith is not:</strong> it is not hosted SaaS and there is no one-click setup. You run and maintain your own deployment.</p>
-        <p>The bot's source and operations are kept private. A setup guide will be linked here once a verified public location exists.</p>
+        <section class="group">
+          <h2>A host</h2>
+          <p>A machine or server where you can run and maintain the bot process.</p>
+        </section>
 
-        <!-- OWNER CONFIRMATION REQUIRED: replace this placeholder with the verified public setup guide URL when supplied. -->
-        <form class="setup-guide" data-owner-placeholder="setup-guide">
-          <button type="button" class="btn btn-secondary" disabled aria-describedby="setup-guide-note">Read setup guide</button>
-          <p class="dim" id="setup-guide-note">Not available yet. No public setup guide has been published.</p>
-        </form>
+        <section class="group">
+          <h2>A Python environment</h2>
+          <p>A Python runtime prepared for the bot’s dependencies.</p>
+        </section>
+
+        <section class="group">
+          <h2>Protected configuration</h2>
+          <p>Tokens and settings kept in protected configuration, never in public files or shared channels.</p>
+        </section>
+
+        <section class="group">
+          <h2>A staging guild</h2>
+          <p>A test server for trying out configuration and workflows before wider use.</p>
+        </section>
       </div>
-      </div>
 
-      <nav class="pager" aria-label="More pages">
-        <a href="privacy.html">&larr; Privacy &amp; control</a>
-        <a href="faq.html">Next: FAQ &rarr;</a>
-      </nav>
+      <p class="callout">
+        <strong>What FyLith is not:</strong> it is not hosted SaaS and there is no one-click setup.
+        You run and maintain your own deployment. The bot’s source and operations stay private, and
+        setup documentation is not public yet.
+      </p>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container">
       <p>&copy; 2026 FyLith. Artwork supplied by the project owner.</p>
-      <p>Static site. No trackers, analytics or third-party embeds.</p>
     </div>
   </footer>
 

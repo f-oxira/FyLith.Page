@@ -10,10 +10,10 @@
 
   <!-- URLs assume the GitHub Pages location for f-oxira/FyLith.Page. Update if a custom domain is added. -->
   <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/">
+  <meta property="og:title" content="FyLith">
+  <meta property="og:description" content="FyLith is a self-hosted Discord bot for support, staff workflows and community management. Configurable per server, with clear permission boundaries.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FyLith">
-  <meta property="og:title" content="FyLith">
-  <meta property="og:description" content="A self-hosted Discord bot for support, staff workflows and community management.">
   <meta property="og:url" content="https://f-oxira.github.io/FyLith.Page/">
   <meta property="og:image" content="https://f-oxira.github.io/FyLith.Page/assets/img/fylith-banner-1280.jpg">
   <meta property="og:image:width" content="1280">
@@ -30,11 +30,12 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="masthead">
-    <div class="container masthead-inner">
+    <div class="masthead-inner">
       <a class="wordmark" href="./" aria-label="FyLith home">
         <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
         <span class="wordmark-text">
@@ -68,13 +69,6 @@
             <a class="btn btn-primary" href="capabilities.html">Explore features</a>
             <a class="btn btn-secondary" href="self-hosting.html">Self-hosting overview</a>
           </div>
-
-          <p class="status">
-            <strong>Project status:</strong> FyLith is not yet certified for production use. The
-            current release is labelled v28.29-rc1, and staging/production certification has not been
-            completed. What a server can use depends on its configuration, Discord permissions and
-            role hierarchy.
-          </p>
         </div>
 
         <div class="home-artwork">
@@ -83,11 +77,11 @@
               <source
                 type="image/webp"
                 srcset="assets/img/fylith-banner-640.webp 640w, assets/img/fylith-banner-960.webp 960w, assets/img/fylith-banner-1280.webp 1280w"
-                sizes="(min-width: 880px) 500px, 92vw">
+                sizes="(min-width: 680px) 370px, 92vw">
               <img
                 src="assets/img/fylith-banner-960.jpg"
                 srcset="assets/img/fylith-banner-960.jpg 960w, assets/img/fylith-banner-1280.jpg 1280w"
-                sizes="(min-width: 880px) 500px, 92vw"
+                sizes="(min-width: 680px) 370px, 92vw"
                 width="1280" height="720"
                 alt="FyLith banner: pink cherry blossom branches around the FyLith wordmark on a dark plum background."
                 fetchpriority="high" decoding="async">
@@ -128,9 +122,8 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container">
       <p>&copy; 2026 FyLith. Artwork supplied by the project owner.</p>
-      <p>Static site. No trackers, analytics or third-party embeds.</p>
     </div>
   </footer>
 
