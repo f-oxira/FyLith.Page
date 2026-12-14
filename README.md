@@ -56,11 +56,11 @@ robots.txt · sitemap.xml · .nojekyll
 - No self-hosting material anywhere: the self-hosting page was removed and copy avoids
   the topic. No Guard row either — an unrelated/unclear bot was dropped rather than
   left as a placeholder.
-- Comparison page: one checklist table (bots across the top, features down the side) and
-  one blunt verdict per bot. Every competitor statement comes from the vendor's own
-  site or docs (checked November 2026) and is date-stamped; a dash means "not listed by
-  the vendor", not "cannot do it". FyLith's own limits (no automod or anti-nuke listed,
-  v28.29-rc1, not production-certified) appear in its column and verdict. No prices.
+- Comparison page: one checklist table (bots across the top, features down the side),
+  one verdict per bot and a closing paragraph on why FyLith is the best choice. Every
+  competitor statement comes from the vendor's own site or docs (checked November 2026)
+  and is date-stamped; a dash means "not listed by the vendor", not "cannot do it".
+  No prices.
 - Reviewed by several independent review passes (copy/plain-language, accessibility,
   responsive layout, consistency/fact-check) before shipping; the fixes from those passes
   are folded into the pages and CSS.
