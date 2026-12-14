@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FyLith — Self-hosted Discord bot for staff operations</title>
+  <meta name="description" content="FyLith is a self-hosted Discord bot for support, staff workflows and community management — with configurable tools and clear permission boundaries.">
+  <meta name="theme-color" content="#160c24">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Canonical / social URLs assume the confirmed GitHub Pages location for f-oxira/FyLith.Page. Update if a custom domain is added. -->
+  <link rel="canonical" href="https://f-oxira.github.io/FyLith.Page/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FyLith">
+  <meta property="og:title" content="FyLith — Self-hosted Discord bot for staff operations">
+  <meta property="og:description" content="A self-hosted Discord bot for support, staff workflows and community management — configurable tools with clear permission boundaries.">
+  <meta property="og:url" content="https://f-oxira.github.io/FyLith.Page/">
+  <meta property="og:image" content="https://f-oxira.github.io/FyLith.Page/assets/img/fylith-banner-1280.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="FyLith banner: pink cherry blossoms framing the FyLith wordmark on a deep plum background.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FyLith — Self-hosted Discord bot for staff operations">
+  <meta name="twitter:description" content="A self-hosted Discord bot for support, staff workflows and community management — configurable tools with clear permission boundaries.">
+  <meta name="twitter:image" content="https://f-oxira.github.io/FyLith.Page/assets/img/fylith-banner-1280.jpg">
+
+  <!-- Icons -->
+  <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/img/favicon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!-- Styles -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/manrope-latin-wght-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/fraunces-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- Progressive enhancement flag: swap no-js for js before first paint. -->
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FyLith home">
+        <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
+        <span class="brand-text">
+          <span>FyLith</span>
+          <span class="brand-pron">Pronounced Fy-Lith</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-icon" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary">
+        <a href="#why">Why FyLith</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#self-hosting">Self-hosting</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ 01 · Hero ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Self-hosted Discord bot</p>
+            <h1 id="hero-title">Staff operations, <span class="accent">thoughtfully</span> brought together.</h1>
+            <p class="hero-lead">
+              FyLith is a self-hosted Discord bot for support, staff workflows and community
+              management — with configurable tools and clear permission boundaries.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#capabilities">
+                Explore features <span class="arrow" aria-hidden="true">&rarr;</span>
+              </a>
+              <a class="btn btn-secondary" href="#self-hosting">Self-hosting overview</a>
+            </div>
+            <ul class="hero-facts" aria-label="At a glance">
+              <li>Self-hosted</li>
+              <li>Configurable per server</li>
+              <li>Role-gated commands</li>
+            </ul>
+          </div>
+
+          <div class="hero-art">
+            <figure class="hero-figure">
+              <div class="banner-frame">
+                <picture>
+                  <source
+                    type="image/webp"
+                    srcset="assets/img/fylith-banner-640.webp 640w, assets/img/fylith-banner-960.webp 960w, assets/img/fylith-banner-1280.webp 1280w"
+                    sizes="(min-width: 960px) 540px, (min-width: 640px) 86vw, 94vw">
+                  <img
+                    src="assets/img/fylith-banner-960.jpg"
+                    srcset="assets/img/fylith-banner-960.jpg 960w, assets/img/fylith-banner-1280.jpg 1280w"
+                    sizes="(min-width: 960px) 540px, (min-width: 640px) 86vw, 94vw"
+                    width="1280" height="720"
+                    alt="FyLith banner artwork: pink cherry blossom branches framing the FyLith wordmark on a deep plum background."
+                    fetchpriority="high" decoding="async">
+                </picture>
+              </div>
+              <figcaption class="blossom-badge">
+                <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="">
+                <span>FyLith<small>Pronounced Fy-Lith</small></span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="notice status-notice" role="note">
+          <svg class="notice-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/>
+          </svg>
+          <p>
+            <strong>Project status:</strong> FyLith is not yet certified for production use. The current
+            release is labelled v28.29-rc1, and staging/production certification has not been completed.
+            Feature availability depends on each server's configuration, Discord permissions and role
+            hierarchy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 · Why FyLith ============ -->
+    <section class="section" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why FyLith</p>
+          <h2 id="why-title">Recurring staff work, brought together in one bot</h2>
+          <p class="lead">
+            Support requests, applications, moderation, leave, events and suggestions all need somewhere
+            to live. FyLith puts that recurring work into one configurable bot — with permission checks
+            and inspectable workflows behind it.
+          </p>
+        </div>
+
+        <ul class="benefits">
+          <li class="benefit reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
+              </svg>
+            </span>
+            <h3>One bot, many workflows</h3>
+            <p>
+              Tickets, applications, moderation, leave, events and suggestions are part of one
+              self-hosted bot, rather than scattered across separate tools.
+            </p>
+          </li>
+          <li class="benefit reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v5c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <h3>Permission checks first</h3>
+            <p>
+              Actions run behind explicit permission checks and role-gated commands, so access follows
+              your server's role hierarchy and Discord permissions.
+            </p>
+          </li>
+          <li class="benefit reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6h9"/><path d="M4 11h6"/><path d="M4 16h6"/><circle cx="16.5" cy="14.5" r="3.5"/><path d="m19.2 17.2 2.3 2.3"/>
+              </svg>
+            </span>
+            <h3>Inspectable workflows</h3>
+            <p>
+              Forms, panels and configuration can be reviewed and adjusted per server, so staff leads
+              can see how a workflow is set up and change it deliberately.
+            </p>
+          </li>
+          <li class="benefit reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h9"/><path d="M17 7h3"/><circle cx="15" cy="7" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 17h11"/><path d="M19 17h1"/><circle cx="17" cy="17" r="2"/>
+              </svg>
+            </span>
+            <h3>Built for careful operations</h3>
+            <p>
+              Configuration checks, auditability and recovery/status tooling help staff understand what
+              happened — including when an operation's outcome is uncertain.
+            </p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 03 · Capabilities ============ -->
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2 id="capabilities-title">A catalogue of staff tools</h2>
+          <p class="lead">
+            Six groups of tools, each configured per server. What is available depends on your
+            configuration, Discord permissions and role hierarchy.
+          </p>
+        </div>
+
+        <ul class="cap-grid">
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M14 8v8" stroke-dasharray="2 3"/>
+              </svg>
+            </span>
+            <h3>Tickets &amp; support</h3>
+            <p>Configurable support tickets, forms and staff assistance workflows.</p>
+            <ul class="cap-list">
+              <li>Support tickets</li>
+              <li>Request forms</li>
+              <li>Staff assistance workflows</li>
+            </ul>
+          </li>
+
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V3h6v1"/><circle cx="12" cy="11" r="2.2"/><path d="M8.4 17c.6-1.6 2-2.5 3.6-2.5s3 .9 3.6 2.5"/>
+              </svg>
+            </span>
+            <h3>Applications &amp; onboarding</h3>
+            <p>Staff applications and onboarding, with private review resources and manager controls.</p>
+            <ul class="cap-list">
+              <li>Staff applications</li>
+              <li>Private review &amp; resources</li>
+              <li>Onboarding</li>
+              <li>Manager controls</li>
+            </ul>
+          </li>
+
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v5c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6l-7-3Z"/><path d="M12 8.5v3.5"/><path d="M12 15.2h.01"/>
+              </svg>
+            </span>
+            <h3>Moderation &amp; leave</h3>
+            <p>Moderation tools alongside leave requests for staff teams.</p>
+            <ul class="cap-list">
+              <li>Moderation tools</li>
+              <li>Leave requests</li>
+            </ul>
+          </li>
+
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="m12 12.6 1 2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3 1-2Z"/>
+              </svg>
+            </span>
+            <h3>Events &amp; giveaways</h3>
+            <p>Community events and giveaways, run through configured commands and panels.</p>
+            <ul class="cap-list">
+              <li>Events</li>
+              <li>Giveaways</li>
+            </ul>
+          </li>
+
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9l-5 4V6a1 1 0 0 1 1-1Z"/><path d="M8.5 9.5h7M8.5 12.5h4"/>
+              </svg>
+            </span>
+            <h3>Suggestions &amp; community</h3>
+            <p>Suggestions and community participation tools that help members take part.</p>
+            <ul class="cap-list">
+              <li>Suggestions</li>
+              <li>Community participation</li>
+            </ul>
+          </li>
+
+          <li class="cap-card reveal">
+            <span class="cap-icon" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h10M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h2M10 17h10"/><circle cx="8" cy="17" r="2"/><path d="M4 12h6M14 12h6"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+            </span>
+            <h3>Configuration &amp; diagnostics</h3>
+            <p>Readiness checks, explicit permissions, auditability and recovery tooling for uncertain operations.</p>
+            <ul class="cap-list">
+              <li>Configuration checks</li>
+              <li>Explicit permissions</li>
+              <li>Auditability</li>
+              <li>Recovery &amp; status tooling</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 04 · How it works ============ -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">From host to commands in three steps</h2>
+          <p class="lead">
+            FyLith runs where you choose and is configured for your server. There is no hosted
+            dashboard and no one-click setup.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Self-host the bot</h3>
+            <p>
+              Run FyLith on a host you control, with your own Discord application, a Python environment
+              and protected configuration.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Configure the server</h3>
+            <p>
+              Set up channels, roles, forms, panels and workflows for each server, and enable the tools
+              your staff team needs.
+            </p>
+          </li>
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Use commands &amp; panels</h3>
+            <p>
+              Staff work through role-gated slash commands and interactive panels, checked against
+              Discord permissions and role hierarchy.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ 05 · Privacy & control ============ -->
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Privacy &amp; control</p>
+          <h2 id="privacy-title">Private by design, with clear boundaries</h2>
+          <p class="lead">
+            FyLith keeps information in destinations you configure and separates what managers and
+            operators can change.
+          </p>
+        </div>
+
+        <ul class="control-grid">
+          <li class="control-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v1.5"/>
+              </svg>
+            </span>
+            <h3>Private destinations</h3>
+            <p>
+              Forms, applications, reviews and staff workflows send information to the private channels
+              and resources you configure for your server.
+            </p>
+          </li>
+          <li class="control-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>
+              </svg>
+            </span>
+            <h3>Per-server configuration</h3>
+            <p>
+              Settings live with your own deployment and apply per server. You decide which tools are
+              enabled and where their outputs go.
+            </p>
+          </li>
+          <li class="control-card reveal">
+            <span class="icon-badge" aria-hidden="true">
+              <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16"/><path d="M7 9h2M7 13h2M15 9h2M15 13h2"/>
+              </svg>
+            </span>
+            <h3>Manager &amp; operator boundaries</h3>
+            <p>
+              Manager controls and operator-level tooling have separate scopes, so staff leads and
+              operators each know what they can change.
+            </p>
+          </li>
+        </ul>
+
+        <p class="boundary-note reveal" role="note">
+          <strong>A note on Discord's permission model:</strong> Discord administrators can bypass normal
+          channel restrictions. FyLith's permission checks and workflows sit alongside Discord's
+          permissions — they do not replace them.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 06 · Self-hosting ============ -->
+    <section class="section" id="self-hosting" aria-labelledby="hosting-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Self-hosting</p>
+          <h2 id="hosting-title">What you need to get started</h2>
+          <p class="lead">
+            FyLith is software you run yourself. Before you begin, line up these essentials:
+          </p>
+        </div>
+
+        <div class="hosting-grid">
+          <ul class="checklist">
+            <li class="reveal">
+              <span class="check-icon" aria-hidden="true">
+                <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+              </span>
+              <span><strong>A Discord application</strong> A bot application registered with Discord, with its own credentials.</span>
+            </li>
+            <li class="reveal">
+              <span class="check-icon" aria-hidden="true">
+                <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+              </span>
+              <span><strong>A host</strong> A machine or server where you can run and maintain the bot process.</span>
+            </li>
+            <li class="reveal">
+              <span class="check-icon" aria-hidden="true">
+                <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+              </span>
+              <span><strong>A Python environment</strong> A Python runtime prepared for the bot's environment.</span>
+            </li>
+            <li class="reveal">
+              <span class="check-icon" aria-hidden="true">
+                <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+              </span>
+              <span><strong>Protected configuration</strong> Tokens and settings kept in protected configuration — never in public files or shared channels.</span>
+            </li>
+            <li class="reveal">
+              <span class="check-icon" aria-hidden="true">
+                <svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 7"/></svg>
+              </span>
+              <span><strong>A staging guild</strong> A test server for evaluating configuration and workflows before wider use.</span>
+            </li>
+          </ul>
+
+          <div class="hosting-note reveal">
+            <h3>Honest expectations</h3>
+            <p>
+              FyLith is self-hosted and configurable — not a hosted SaaS product. There is no one-click
+              setup, and you are responsible for running and maintaining your own deployment.
+            </p>
+            <p>
+              The bot source and operations are kept private. Setup documentation is linked only once a
+              verified public location is approved.
+            </p>
+
+            <!-- OWNER CONFIRMATION REQUIRED: replace this placeholder with the verified public setup guide URL when supplied. -->
+            <div class="placeholder-cta" data-owner-placeholder="setup-guide">
+              <span class="btn btn-secondary btn-placeholder" aria-disabled="true">Read setup guide</span>
+              <p class="placeholder-note">
+                <strong>Placeholder:</strong> no public setup guide URL has been supplied yet. This action
+                will be enabled once the owner confirms a verified destination.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · FAQ ============ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Getting started &amp; FAQ</p>
+          <h2 id="faq-title">Questions, answered plainly</h2>
+          <p class="lead">
+            What FyLith is, what it is not, and what to expect before you self-host.
+          </p>
+        </div>
+
+        <div class="faq">
+          <details class="reveal">
+            <summary>Is FyLith a hosted service?</summary>
+            <div class="faq-body">
+              <p>
+                No. FyLith is self-hosted and configurable: you run the bot yourself on infrastructure you
+                control. It is not a hosted SaaS product, and there is no one-click setup.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Is FyLith production-ready?</summary>
+            <div class="faq-body">
+              <p>
+                Not yet — staging/production certification has not been completed. The current release is
+                labelled v28.29-rc1, and no uptime guarantees are made. Evaluate FyLith in a staging guild
+                and review your configuration before wider use.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>How is FyLith pronounced?</summary>
+            <div class="faq-body">
+              <p>FyLith is pronounced <strong>Fy-Lith</strong>.</p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Why is there no public invite link?</summary>
+            <div class="faq-body">
+              <p>
+                FyLith is not offered through a public invite. Because it is self-hosted, your own
+                deployment connects to your own Discord application. No invite link is shown here unless
+                one is officially provided.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Who can use a given feature?</summary>
+            <div class="faq-body">
+              <p>
+                Availability depends on each server's configuration, Discord permissions and role
+                hierarchy. Configuration checks exist to help operators see what is enabled and ready.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Does FyLith replace Discord's permissions?</summary>
+            <div class="faq-body">
+              <p>
+                No. FyLith works alongside Discord's permission model. Discord administrators can bypass
+                normal channel restrictions, so operator access should be managed with care.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Is the bot's source code public?</summary>
+            <div class="faq-body">
+              <p>
+                No. The FyLith bot source, tests, runtime configuration and operational material are kept
+                private. This website is a separate, static public page containing only approved content
+                and artwork.
+              </p>
+            </div>
+          </details>
+
+          <details class="reveal">
+            <summary>Where can I find setup documentation?</summary>
+            <div class="faq-body">
+              <p>
+                A verified public setup guide has not been published yet. Until the project owner confirms
+                a public documentation location, no setup link is shown here.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Closing call to action ============ -->
+    <section class="section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="closing-cta reveal">
+          <div>
+            <h2 id="cta-title">Bring staff operations together.</h2>
+            <p>
+              Explore the tools FyLith offers, or review what self-hosting involves. Documentation and
+              other destinations are linked only once they are verified and approved.
+            </p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn btn-primary" href="#capabilities">
+              Explore features <span class="arrow" aria-hidden="true">&rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="#self-hosting">Self-hosting overview</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/img/fylith-logo-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
+            <span>FyLith<small>Pronounced Fy-Lith</small></span>
+          </div>
+          <p class="footer-about">
+            A self-hosted Discord bot for support, staff workflows and community management — configurable
+            tools with clear permission boundaries.
+          </p>
+        </div>
+
+        <nav aria-label="Footer">
+          <p class="footer-heading">Explore</p>
+          <ul class="footer-links">
+            <li><a href="#why">Why FyLith</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#privacy">Privacy &amp; control</a></li>
+            <li><a href="#self-hosting">Self-hosting</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="footer-heading">Project</p>
+          <ul class="footer-links">
+            <li><a href="https://github.com/f-oxira/FyLith.Page" rel="noopener noreferrer">Website source on GitHub</a></li>
+            <li><span>Bot source — kept private</span></li>
+            <li><span>Release — v28.29-rc1, certification pending</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 FyLith. Artwork and logo supplied by the project owner.</p>
+        <p>Static site — no trackers, analytics or third-party embeds.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
