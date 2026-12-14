@@ -1,9 +1,9 @@
-# FyLith — public website
+# FyLith: public website
 
 The public GitHub Pages website for **FyLith** (pronounced *Fy-Lith*), a Discord bot
 for staff operations, moderation, support and community management.
 
-This repository contains **only the approved static website** — no bot source, tests,
+This repository contains **only the approved static website**: no bot source, tests,
 runtime configuration, private docs, credentials or operational data. The bot repository
 stays private and separate.
 
@@ -48,13 +48,13 @@ robots.txt · sitemap.xml · .nojekyll
 - No decorative icon sets, no gradient surfaces, no card grids of identical boxes, no
   scroll animations, no eyebrow labels above headings, no next/previous links, no "project
   status" banner.
-- Artwork is used at its native aspect ratios (banner 16:9, logo 1:1) — never stretched,
+- Artwork is used at its native aspect ratios (banner 16:9, logo 1:1), never stretched,
   recoloured or cropped.
 - Plain-language copy with truthful positioning: FyLith is **configurable per server**.
   Current release **v28.29-rc1**; staging/production certification has **not** been
   completed. No uptime, pricing, certification, customer or invite claims.
 - No self-hosting material anywhere: the self-hosting page was removed and copy avoids
-  the topic. No Guard row either — an unrelated/unclear bot was dropped rather than
+  the topic. No Guard row either: an unrelated/unclear bot was dropped rather than
   left as a placeholder.
 - Comparison page: one checklist table (bots across the top, features down the side),
   one verdict per bot and a closing paragraph on why FyLith is the best choice. Every
@@ -74,8 +74,8 @@ robots.txt · sitemap.xml · .nojekyll
 | Item | Current state |
 | --- | --- |
 | Public setup guide / documentation URL | Not shown anywhere. The FAQ states that setup documentation is not public yet; add a link once a verified public URL exists. |
-| Public bot source / invite link | Intentionally **not linked** — the bot repository is private and no invite exists. The website is not linked from the footer either. |
-| Canonical / Open Graph URLs | Assume `https://f-oxira.github.io/FyLith.Page/` — update each page's `<link rel="canonical">` if a custom domain is added. |
+| Public bot source / invite link | Intentionally **not linked**: the bot repository is private and no invite exists. The website is not linked from the footer either. |
+| Canonical / Open Graph URLs | Assume `https://f-oxira.github.io/FyLith.Page/`. Update each page's `<link rel="canonical">` if a custom domain is added. |
 | Artwork licensing | Artwork and logo supplied by the project owner; confirm public-use rights before publishing. |
 
 ## Preview locally
@@ -101,7 +101,7 @@ Manual alternative (no Actions): **Settings → Pages → Deploy from a branch �
 
 ## Before enabling Pages
 
-- [ ] Inspect the repository contents and built output — confirm no private material.
+- [ ] Inspect the repository contents and built output, and confirm no private material.
 - [ ] Confirm all public links and copy with the project owner.
 
 ## Fonts

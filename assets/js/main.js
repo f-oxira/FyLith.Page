@@ -1,4 +1,4 @@
-/* FyLith website — small progressive enhancement layer.
+/* FyLith website: small progressive enhancement layer.
    Without JavaScript every page is a complete document: navigation works,
    FAQ items open natively (<details>), and the home showcase tabs fall back to
    plain stacked sections. */

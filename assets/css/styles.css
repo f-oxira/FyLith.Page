@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FyLith — public website styles (multi-page, document-first)
+   FyLith public website styles (multi-page, document-first)
 
    Design rules kept deliberately small and consistent:
    - One content column (720px) so every divider and box on every page is the
@@ -451,27 +451,28 @@ code {
   margin-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-.home-cols {
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
+/* "What FyLith covers": runs the full column width, same as the banner.
+   The tab showcase drops to its own row underneath. */
+.home-about {
   margin-top: clamp(1.75rem, 4vw, 2.5rem);
 }
 
-@media (min-width: 680px) {
-  .home-cols {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: start;
-  }
-}
-
-.home-cols h2 {
+.home-about h2 {
   font-size: 1.3rem;
   margin-bottom: 0.5rem;
 }
 
-.home-cols > div > p {
+.home-about p {
   color: var(--muted);
   font-size: 0.99rem;
+}
+
+.home-about p + p {
+  margin-top: 0.75rem;
+}
+
+.home-showcase {
+  margin-top: clamp(1.5rem, 4vw, 2rem);
 }
 
 /* Showcase tabs. Without JavaScript the tabs are hidden and every panel is
